@@ -1,0 +1,790 @@
+<!DOCTYPE html>
+<html lang="uk" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MINECRAFT — Фан-портал | Будуй без меж</title>
+    <!-- Підключення Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Підключення сучасних шрифтів Google Fonts з підтримкою кирилиці -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet">
+
+    <style>
+        /* Кольорові змінні та базові налаштування (Темна тема за замовчуванням) */
+        :root {
+            --bg-deep: #0b0f19;
+            --bg-surface: rgba(17, 24, 39, 0.65);
+            --bg-header: rgba(11, 15, 25, 0.82);
+            --bg-section-alt: rgba(17, 24, 39, 0.4);
+            --bg-quote-box: rgba(11, 15, 25, 0.8);
+            --bg-footer: #080b12;
+            --text-primary: #f8fafc;
+            --text-secondary: #cbd5e1;
+            --text-muted: #94a3b8;
+            --border-subtle: rgba(255, 255, 255, 0.1);
+            --neon-blue: #00f0ff;
+            --neon-yellow: #ffe600;
+            --accent-blue-text: #00f0ff;
+            --accent-yellow-text: #ffe600;
+            --grid-line-blue: rgba(56, 189, 248, 0.05);
+            --grid-line-yellow: rgba(250, 204, 21, 0.04);
+            --card-shadow: 0 8px 32px rgba(0, 0, 0, 0.45);
+        }
+
+        /* Світла тема */
+        html.light {
+            --bg-deep: #f4f7fb;
+            --bg-surface: rgba(255, 255, 255, 0.85);
+            --bg-header: rgba(255, 255, 255, 0.88);
+            --bg-section-alt: rgba(226, 232, 240, 0.45);
+            --bg-quote-box: rgba(241, 245, 249, 0.95);
+            --bg-footer: #e2e8f0;
+            --text-primary: #0f172a;
+            --text-secondary: #334155;
+            --text-muted: #475569;
+            --border-subtle: rgba(15, 23, 42, 0.1);
+            --neon-blue: #0284c7;
+            --neon-yellow: #eab308;
+            --accent-blue-text: #0284c7;
+            --accent-yellow-text: #b45309;
+            --grid-line-blue: rgba(2, 132, 199, 0.07);
+            --grid-line-yellow: rgba(234, 179, 8, 0.07);
+            --card-shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-deep);
+            color: var(--text-primary);
+            overflow-x: hidden;
+            transition: background-color 0.35s ease, color 0.35s ease;
+        }
+
+        h1, h2, h3, .font-display {
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        /* Неонові свічення тексту */
+        .text-glow-blue {
+            text-shadow: 0 0 12px rgba(0, 240, 255, 0.6), 0 0 28px rgba(56, 189, 248, 0.35);
+        }
+
+        html.light .text-glow-blue {
+            text-shadow: 0 2px 14px rgba(2, 132, 199, 0.22);
+        }
+
+        .text-glow-yellow {
+            text-shadow: 0 0 12px rgba(255, 230, 0, 0.65), 0 0 28px rgba(250, 204, 21, 0.35);
+        }
+
+        html.light .text-glow-yellow {
+            text-shadow: 0 2px 12px rgba(217, 119, 6, 0.2);
+        }
+
+        /* Скляний морфізм (Glassmorphism) */
+        .glass-card {
+            background: var(--bg-surface);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid var(--border-subtle);
+            box-shadow: var(--card-shadow);
+            transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), 
+                        border-color 0.3s ease, 
+                        box-shadow 0.3s ease,
+                        background-color 0.35s ease;
+        }
+
+        .glass-card:hover {
+            transform: translateY(-6px);
+            border-color: rgba(0, 240, 255, 0.45);
+            box-shadow: 0 12px 36px rgba(0, 240, 255, 0.15), 0 0 0 1px rgba(0, 240, 255, 0.2);
+        }
+
+        html.light .glass-card:hover {
+            border-color: rgba(2, 132, 199, 0.45);
+            box-shadow: 0 14px 32px rgba(2, 132, 199, 0.14), 0 0 0 1px rgba(2, 132, 199, 0.2);
+        }
+
+        .glass-card-yellow:hover {
+            border-color: rgba(255, 230, 0, 0.5);
+            box-shadow: 0 12px 36px rgba(255, 230, 0, 0.15), 0 0 0 1px rgba(255, 230, 0, 0.25);
+        }
+
+        html.light .glass-card-yellow:hover {
+            border-color: rgba(217, 119, 6, 0.5);
+            box-shadow: 0 14px 32px rgba(234, 179, 8, 0.18), 0 0 0 1px rgba(217, 119, 6, 0.25);
+        }
+
+        /* Адаптація текстових та фонових класів у світлій темі */
+        html.light .text-white {
+            color: var(--text-primary);
+        }
+
+        html.light .text-slate-300 {
+            color: var(--text-secondary);
+        }
+
+        html.light .text-slate-400 {
+            color: var(--text-muted);
+        }
+
+        html.light .border-white\/10,
+        html.light .border-white\/5,
+        html.light .border-white\/15 {
+            border-color: var(--border-subtle);
+        }
+
+        html.light .text-\[\#00f0ff\] {
+            color: var(--accent-blue-text);
+        }
+
+        html.light .text-\[\#ffe600\] {
+            color: var(--accent-yellow-text);
+        }
+
+        html.light .hero-gradient-text {
+            background-image: linear-gradient(to right, #0284c7, #0369a1, #ca8a04);
+        }
+
+        /* Неонова кнопка */
+        .btn-neon-primary {
+            background: linear-gradient(135deg, #00f0ff 0%, #38bdf8 100%);
+            color: #0b0f19;
+            box-shadow: 0 0 20px rgba(0, 240, 255, 0.45);
+            transition: all 0.25s ease;
+        }
+
+        html.light .btn-neon-primary {
+            background: linear-gradient(135deg, #0284c7 0%, #0ea5e9 100%);
+            color: #ffffff;
+            box-shadow: 0 6px 20px rgba(2, 132, 199, 0.35);
+        }
+
+        .btn-neon-primary:hover {
+            box-shadow: 0 0 32px rgba(0, 240, 255, 0.8), 0 0 10px rgba(255, 255, 255, 0.5);
+            transform: translateY(-2px) scale(1.02);
+        }
+
+        .btn-neon-primary:active {
+            transform: translateY(1px) scale(0.99);
+        }
+
+        .btn-neon-yellow {
+            background: linear-gradient(135deg, #ffe600 0%, #facc15 100%);
+            color: #0b0f19;
+            box-shadow: 0 0 20px rgba(255, 230, 0, 0.4);
+            transition: all 0.25s ease;
+        }
+
+        html.light .btn-neon-yellow {
+            background: linear-gradient(135deg, #eab308 0%, #f59e0b 100%);
+            color: #0f172a;
+            box-shadow: 0 6px 20px rgba(234, 179, 8, 0.35);
+        }
+
+        .btn-neon-yellow:hover {
+            box-shadow: 0 0 32px rgba(255, 230, 0, 0.75);
+            transform: translateY(-2px) scale(1.02);
+        }
+
+        .btn-neon-yellow:active {
+            transform: translateY(1px) scale(0.99);
+        }
+
+        /* Сітка фону в стилі кібер-кубів */
+        .cyber-grid-bg {
+            background-size: 48px 48px;
+            background-image: 
+                linear-gradient(to right, var(--grid-line-blue) 1px, transparent 1px),
+                linear-gradient(to bottom, var(--grid-line-yellow) 1px, transparent 1px);
+        }
+
+        /* Анімація левітації SVG-куба */
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-12px) rotate(2deg); }
+        }
+        .animate-float-slow {
+            animation: floatSlow 4.5s ease-in-out infinite;
+        }
+
+        /* Анімація появи цитати */
+        .quote-transition {
+            transition: opacity 0.28s ease, transform 0.28s ease;
+        }
+        .quote-hidden {
+            opacity: 0;
+            transform: translateY(8px) scale(0.98);
+        }
+    </style>
+    <script>
+        // Миттєве застосування збереженої теми до завантаження сторінки, щоб уникнути блимання
+        (function() {
+            const savedTheme = localStorage.getItem('minecraft-fan-theme');
+            if (savedTheme === 'light') {
+                document.documentElement.classList.add('light');
+            }
+        })();
+    </script>
+</head>
+<body class="cyber-grid-bg relative selection:bg-[#00f0ff] selection:text-[#0b0f19]">
+
+    <!-- Фонове неонове розмиття (Ambient Glows) -->
+    <div class="fixed top-[-10%] left-[-10%] w-[420px] h-[420px] rounded-full bg-[#00f0ff]/10 blur-[120px] pointer-events-none z-0"></div>
+    <div class="fixed bottom-[-10%] right-[-10%] w-[450px] h-[450px] rounded-full bg-[#ffe600]/10 blur-[130px] pointer-events-none z-0"></div>
+
+    <!-- Навігаційна панель -->
+    <header style="background-color: var(--bg-header);" class="sticky top-0 z-50 backdrop-blur-md border-b border-white/10 transition-colors duration-300">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-2">
+            <!-- Логотип -->
+            <a href="#hero" class="flex items-center gap-2.5 group shrink-0">
+                <div class="w-9 h-9 rounded-lg bg-gradient-to-br from-[#00f0ff] to-[#ffe600] p-[2px] shadow-[0_0_15px_rgba(0,240,255,0.4)] transition-transform group-hover:scale-105">
+                    <div class="w-full h-full bg-[#0b0f19] rounded-[6px] flex items-center justify-center">
+                        <!-- Міні SVG куб -->
+                        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none">
+                            <path d="M12 2L21 7V17L12 22L3 17V7L12 2Z" stroke="#00f0ff" stroke-width="2" stroke-linejoin="round"/>
+                            <path d="M12 22V12M12 12L21 7M12 12L3 7" stroke="#ffe600" stroke-width="2" stroke-linejoin="round"/>
+                        </svg>
+                    </div>
+                </div>
+                <span class="font-display font-extrabold text-base sm:text-lg tracking-wider text-white">
+                    MINECRAFT<span class="text-[#00f0ff]">.UA</span>
+                </span>
+            </a>
+
+            <!-- Навігаційні посилання (Десктоп) -->
+            <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-300">
+                <a href="#reasons" class="hover:text-[#00f0ff] transition-colors">3 причини зіграти</a>
+                <a href="#characters" class="hover:text-[#ffe600] transition-colors">Персонажі</a>
+                <a href="#quotes" class="hover:text-[#00f0ff] transition-colors">Цитати з гри</a>
+            </nav>
+
+            <!-- Правий блок керування: Сплеш дня + Перемикач теми -->
+            <div class="flex items-center gap-2 sm:gap-3">
+                <a href="#quotes" class="text-xs sm:text-sm font-display font-bold px-3 sm:px-4 py-2 rounded-xl border border-[#ffe600]/50 text-[#ffe600] hover:bg-[#ffe600] hover:text-[#0b0f19] transition-all shadow-[0_0_12px_rgba(255,230,0,0.2)] whitespace-nowrap">
+                    ✨ <span class="hidden xs:inline">Сплеш дня</span><span class="xs:hidden">Цитати</span>
+                </a>
+
+                <!-- Кнопка перемикання світлої/темної теми -->
+                <button id="themeToggleBtn" type="button" onclick="toggleTheme()" aria-label="Увімкнути світлу тему" title="Змінити тему" class="p-2.5 rounded-xl border border-white/15 bg-white/5 hover:border-[#00f0ff]/60 hover:bg-[#00f0ff]/10 text-[#ffe600] transition-all duration-200 flex items-center justify-center shadow-sm cursor-pointer">
+                    <!-- Іконка сонця (показується у темній темі для переходу на світлу) -->
+                    <svg id="sunIcon" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="5"></circle>
+                        <line x1="12" y1="1" x2="12" y2="3"></line>
+                        <line x1="12" y1="21" x2="12" y2="23"></line>
+                        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                        <line x1="1" y1="12" x2="3" y2="12"></line>
+                        <line x1="21" y1="12" x2="23" y2="12"></line>
+                        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                    </svg>
+                    <!-- Іконка місяця (показується у світлій темі для переходу на темну) -->
+                    <svg id="moonIcon" class="w-5 h-5 hidden text-[#0284c7]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main class="relative z-10">
+        <!-- 1. ГОЛОВНИЙ ЕКРАН (HERO SECTION) -->
+        <section id="hero" class="pt-14 pb-20 sm:pt-20 sm:pb-28 px-4 sm:px-6">
+            <div class="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                <!-- Ліва колонка: Заголовок та CTA -->
+                <div class="lg:col-span-7 text-center lg:text-left">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/5 border border-[#00f0ff]/30 text-xs sm:text-sm font-medium text-[#00f0ff] mb-6 shadow-[0_0_15px_rgba(0,240,255,0.15)]">
+                        <span class="w-2 h-2 rounded-full bg-[#ffe600] animate-ping"></span>
+                        <span>Неонова фан-сторінка легенди</span>
+                    </div>
+
+                    <h1 class="font-display font-black text-4xl sm:text-5xl lg:text-6xl tracking-tight leading-[1.12] mb-6">
+                        ТВІЙ ВСЕСВІТ <br>
+                        <span class="hero-gradient-text text-transparent bg-clip-text bg-gradient-to-r from-[#00f0ff] via-sky-300 to-[#ffe600] text-glow-blue">
+                            БЕЗМЕЖНИХ БЛОКІВ
+                        </span>
+                    </h1>
+
+                    <p class="text-slate-300 text-base sm:text-lg leading-relaxed max-w-2xl mx-auto lg:mx-0 mb-8">
+                        Досліджуй незвідані біоми, зводь футуристичні мегаполіси, створюй складні механізми з редстоуну та виживай у світі, де єдине обмеження — твоя власна фантазія.
+                    </p>
+
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
+                        <a href="#reasons" class="btn-neon-primary w-full sm:w-auto px-7 py-4 rounded-xl font-display font-extrabold text-sm sm:text-base text-center flex items-center justify-center gap-2">
+                            <span>🚀 Розпочати пригоду</span>
+                        </a>
+                        <a href="#characters" class="w-full sm:w-auto px-7 py-4 rounded-xl font-display font-bold text-sm sm:text-base text-white bg-white/5 hover:bg-white/10 border border-white/15 hover:border-[#ffe600]/60 transition-all text-center">
+                            👾 Герої та моби
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Права колонка: Неонова 3D-ізометрична SVG ілюстрація блоку -->
+                <div class="lg:col-span-5 flex justify-center">
+                    <div class="relative w-64 h-64 sm:w-80 sm:h-80 flex items-center justify-center animate-float-slow">
+                        <!-- Сяюче кільце позаду -->
+                        <div class="absolute inset-4 rounded-full bg-gradient-to-tr from-[#00f0ff]/25 to-[#ffe600]/25 blur-2xl"></div>
+                        
+                        <!-- Векторний ізометричний куб у неоновому стилі -->
+                        <svg viewBox="0 0 200 200" class="w-full h-full drop-shadow-[0_0_25px_rgba(0,240,255,0.4)]">
+                            <defs>
+                                <linearGradient id="topFace" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" stop-color="#00f0ff"/>
+                                    <stop offset="100%" stop-color="#0284c7"/>
+                                </linearGradient>
+                                <linearGradient id="leftFace" x1="0%" y1="0%" x2="0%" y2="100%">
+                                    <stop offset="0%" stop-color="#1e293b"/>
+                                    <stop offset="100%" stop-color="#0f172a"/>
+                                </linearGradient>
+                                <linearGradient id="rightFace" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" stop-color="#111827"/>
+                                    <stop offset="100%" stop-color="#090d16"/>
+                                </linearGradient>
+                            </defs>
+
+                            <!-- Верхня грань куба (Неоново-блакитна трава/кристал) -->
+                            <polygon points="100,22 172,62 100,102 28,62" fill="url(#topFace)" stroke="#7dd3fc" stroke-width="2"/>
+                            
+                            <!-- Ліва грань куба -->
+                            <polygon points="28,62 100,102 100,180 28,140" fill="url(#leftFace)" stroke="#00f0ff" stroke-width="1.5"/>
+                            
+                            <!-- Права грань куба -->
+                            <polygon points="172,62 100,102 100,180 172,140" fill="url(#rightFace)" stroke="#ffe600" stroke-width="1.5"/>
+
+                            <!-- Піксельні вкраплення руди (Жовтий та блакитний неон) -->
+                            <rect x="46" y="96" width="12" height="12" rx="2" fill="#ffe600" opacity="0.9"/>
+                            <rect x="68" y="122" width="14" height="14" rx="2" fill="#00f0ff" opacity="0.85"/>
+                            <rect x="122" y="106" width="14" height="14" rx="2" fill="#ffe600" opacity="0.9"/>
+                            <rect x="142" y="128" width="10" height="10" rx="2" fill="#00f0ff" opacity="0.8"/>
+
+                            <!-- Літаючі енергетичні частинки навколо куба -->
+                            <rect x="20" y="34" width="8" height="8" rx="1.5" fill="#ffe600"/>
+                            <rect x="172" y="38" width="10" height="10" rx="2" fill="#00f0ff"/>
+                            <rect x="164" y="162" width="7" height="7" rx="1.5" fill="#ffe600"/>
+                            <rect x="26" y="158" width="9" height="9" rx="1.5" fill="#00f0ff"/>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. БЛОК «3 ПРИЧИНИ ЗІГРАТИ» -->
+        <section id="reasons" style="background-color: var(--bg-section-alt);" class="py-16 sm:py-24 px-4 sm:px-6 border-t border-white/5 transition-colors duration-300">
+            <div class="max-w-6xl mx-auto">
+                <div class="text-center max-w-2xl mx-auto mb-14">
+                    <span class="text-xs font-display font-bold uppercase tracking-widest text-[#ffe600] text-glow-yellow">
+                        Чому це шедевр
+                    </span>
+                    <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-white mt-2">
+                        3 причини зіграти у <span class="text-[#00f0ff]">Minecraft</span>
+                    </h2>
+                    <p class="text-slate-400 mt-3 text-sm sm:text-base">
+                        Гра, яка об’єднала сотні мільйонів гравців по всьому світу завдяки унікальній свободі дій.
+                    </p>
+                </div>
+
+                <!-- Сітка 3 карток -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
+                    <!-- Картка 1 -->
+                    <article class="glass-card rounded-2xl p-7 flex flex-col justify-between relative overflow-hidden group">
+                        <div class="absolute top-0 right-0 w-28 h-28 bg-[#00f0ff]/10 rounded-bl-full transition-transform group-hover:scale-125"></div>
+                        <div>
+                            <div class="w-14 h-14 rounded-xl bg-gradient-to-br from-[#00f0ff]/20 to-sky-500/10 border border-[#00f0ff]/40 flex items-center justify-center mb-6 shadow-[0_0_15px_rgba(0,240,255,0.2)]">
+                                <!-- SVG іконка будівництва / блоків -->
+                                <svg class="w-7 h-7 text-[#00f0ff]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
+                                    <polyline points="3.27 6.96 12 12.01 20.73 6.96"/>
+                                    <line x1="12" y1="22.08" x2="12" y2="12"/>
+                                </svg>
+                            </div>
+                            <h3 class="font-display font-bold text-xl text-white mb-3 group-hover:text-[#00f0ff] transition-colors">
+                                1. Абсолютна свобода творчості
+                            </h3>
+                            <p class="text-slate-300 text-sm leading-relaxed">
+                                Від затишної хатинки на березі океану до копій реальних мегаполісів чи робочих комп'ютерів на редстоуні — ти сам встановлюєш правила свого світу.
+                            </p>
+                        </div>
+                        <div class="mt-6 pt-4 border-t border-white/10 flex items-center justify-between text-xs text-[#00f0ff] font-medium">
+                            <span>Режим: Творчість та Виживання</span>
+                            <span>🧱 ∞ блоків</span>
+                        </div>
+                    </article>
+
+                    <!-- Картка 2 -->
+                    <article class="glass-card glass-card-yellow rounded-2xl p-7 flex flex-col justify-between relative overflow-hidden group">
+                        <div class="absolute top-0 right-0 w-28 h-28 bg-[#ffe600]/10 rounded-bl-full transition-transform group-hover:scale-125"></div>
+                        <div>
+                            <div class="w-14 h-14 rounded-xl bg-gradient-to-br from-[#ffe600]/20 to-amber-500/10 border border-[#ffe600]/40 flex items-center justify-center mb-6 shadow-[0_0_15px_rgba(255,230,0,0.2)]">
+                                <!-- SVG іконка компаса / пригод -->
+                                <svg class="w-7 h-7 text-[#ffe600]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <circle cx="12" cy="12" r="10"/>
+                                    <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/>
+                                </svg>
+                            </div>
+                            <h3 class="font-display font-bold text-xl text-white mb-3 group-hover:text-[#ffe600] transition-colors">
+                                2. Нескінченні пригоди та виміри
+                            </h3>
+                            <p class="text-slate-300 text-sm leading-relaxed">
+                                Спускайся у глибокі стародавні печери, підкорюй вогняний Незер та вирушай у загадковий вимір Край, щоб кинути виклик могутньому Дракону.
+                            </p>
+                        </div>
+                        <div class="mt-6 pt-4 border-t border-white/10 flex items-center justify-between text-xs text-[#ffe600] font-medium">
+                            <span>3 унікальні виміри</span>
+                            <span>🧭 60+ біомів</span>
+                        </div>
+                    </article>
+
+                    <!-- Картка 3 -->
+                    <article class="glass-card rounded-2xl p-7 flex flex-col justify-between relative overflow-hidden group">
+                        <div class="absolute top-0 right-0 w-28 h-28 bg-[#00f0ff]/10 rounded-bl-full transition-transform group-hover:scale-125"></div>
+                        <div>
+                            <div class="w-14 h-14 rounded-xl bg-gradient-to-br from-[#00f0ff]/20 to-[#ffe600]/20 border border-[#00f0ff]/40 flex items-center justify-center mb-6 shadow-[0_0_15px_rgba(0,240,255,0.2)]">
+                                <!-- SVG іконка спільноти / кооперативу -->
+                                <svg class="w-7 h-7 text-[#00f0ff]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                                    <circle cx="9" cy="7" r="4"/>
+                                    <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+                                    <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+                                </svg>
+                            </div>
+                            <h3 class="font-display font-bold text-xl text-white mb-3 group-hover:text-[#00f0ff] transition-colors">
+                                3. Неймовірна гра з друзями
+                            </h3>
+                            <p class="text-slate-300 text-sm leading-relaxed">
+                                Об’єднуйтеся в команди на спільних серверах, змагайтеся у динамічних мінііграх на кшталт BedWars або просто будуйте спільне королівство ввечері.
+                            </p>
+                        </div>
+                        <div class="mt-6 pt-4 border-t border-white/10 flex items-center justify-between text-xs text-[#00f0ff] font-medium">
+                            <span>Мультиплеєр та моди</span>
+                            <span>⚡ Кооператив</span>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. РОЗДІЛ ІЗ ГОЛОВНИМИ ПЕРСОНАЖАМИ -->
+        <section id="characters" class="py-16 sm:py-24 px-4 sm:px-6 border-t border-white/5">
+            <div class="max-w-6xl mx-auto">
+                <div class="text-center max-w-2xl mx-auto mb-14">
+                    <span class="text-xs font-display font-bold uppercase tracking-widest text-[#00f0ff] text-glow-blue">
+                        Легенди кубічного світу
+                    </span>
+                    <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-white mt-2">
+                        Головні <span class="text-[#ffe600]">персонажі</span> та моби
+                    </h2>
+                    <p class="text-slate-400 mt-3 text-sm sm:text-base">
+                        Познайомся з тими, без кого неможливо уявити всесвіт Minecraft.
+                    </p>
+                </div>
+
+                <!-- Сітка 4 персонажів -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <!-- Персонаж 1: Стів -->
+                    <div class="glass-card rounded-2xl p-6 text-center flex flex-col items-center">
+                        <div class="w-24 h-24 rounded-2xl p-1 bg-gradient-to-br from-[#00f0ff] to-sky-600 shadow-[0_0_20px_rgba(0,240,255,0.35)] mb-5">
+                            <!-- Піксельна SVG аватарка Стіва -->
+                            <svg viewBox="0 0 16 16" class="w-full h-full rounded-xl" shape-rendering="crispEdges">
+                                <rect width="16" height="16" fill="#B58367"/>
+                                <rect width="16" height="4" fill="#3B2314"/>
+                                <rect x="0" y="4" width="2" height="2" fill="#3B2314"/>
+                                <rect x="14" y="4" width="2" height="2" fill="#3B2314"/>
+                                <rect x="2" y="7" width="2" height="2" fill="#FFFFFF"/>
+                                <rect x="4" y="7" width="2" height="2" fill="#4338CA"/>
+                                <rect x="12" y="7" width="2" height="2" fill="#FFFFFF"/>
+                                <rect x="10" y="7" width="2" height="2" fill="#4338CA"/>
+                                <rect x="6" y="9" width="4" height="2" fill="#8F5E46"/>
+                                <rect x="5" y="12" width="6" height="3" fill="#4A2E1B"/>
+                            </svg>
+                        </div>
+                        <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[#00f0ff]/15 text-[#00f0ff] border border-[#00f0ff]/30 mb-2">
+                            Герой / Дослідник
+                        </span>
+                        <h3 class="font-display font-bold text-xl text-white mb-2">Стів (Steve)</h3>
+                        <p class="text-slate-400 text-sm leading-relaxed mb-4">
+                            Класичний шукач пригод у бірюзовій футболці. Майстер крафту, який здатний зрубати дерево голіруч і збудувати замок.
+                        </p>
+                        <div class="w-full mt-auto pt-3 border-t border-white/10 flex justify-between text-xs text-slate-300">
+                            <span>❤️ 20 HP</span>
+                            <span>⛏️ Сила: 10/10</span>
+                        </div>
+                    </div>
+
+                    <!-- Персонаж 2: Алекс -->
+                    <div class="glass-card glass-card-yellow rounded-2xl p-6 text-center flex flex-col items-center">
+                        <div class="w-24 h-24 rounded-2xl p-1 bg-gradient-to-br from-[#ffe600] to-amber-500 shadow-[0_0_20px_rgba(255,230,0,0.35)] mb-5">
+                            <!-- Піксельна SVG аватарка Алекс -->
+                            <svg viewBox="0 0 16 16" class="w-full h-full rounded-xl" shape-rendering="crispEdges">
+                                <rect width="16" height="16" fill="#E3B698"/>
+                                <rect width="16" height="4" fill="#D97706"/>
+                                <rect x="0" y="4" width="3" height="6" fill="#D97706"/>
+                                <rect x="13" y="4" width="3" height="3" fill="#D97706"/>
+                                <rect x="2" y="7" width="2" height="2" fill="#FFFFFF"/>
+                                <rect x="4" y="7" width="2" height="2" fill="#15803D"/>
+                                <rect x="12" y="7" width="2" height="2" fill="#FFFFFF"/>
+                                <rect x="10" y="7" width="2" height="2" fill="#15803D"/>
+                                <rect x="6" y="9" width="4" height="2" fill="#C49374"/>
+                                <rect x="6" y="12" width="4" height="2" fill="#B86B52"/>
+                            </svg>
+                        </div>
+                        <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[#ffe600]/15 text-[#ffe600] border border-[#ffe600]/30 mb-2">
+                            Героїня / Інженерка
+                        </span>
+                        <h3 class="font-display font-bold text-xl text-white mb-2">Алекс (Alex)</h3>
+                        <p class="text-slate-400 text-sm leading-relaxed mb-4">
+                            Спритна рудоволоса мандрівниця, яка обожнює складні механізми з редстоуну, зіллєваріння та дослідження підземель.
+                        </p>
+                        <div class="w-full mt-auto pt-3 border-t border-white/10 flex justify-between text-xs text-slate-300">
+                            <span>❤️ 20 HP</span>
+                            <span>⚡ Спритність: 10/10</span>
+                        </div>
+                    </div>
+
+                    <!-- Персонаж 3: Кріпер -->
+                    <div class="glass-card rounded-2xl p-6 text-center flex flex-col items-center">
+                        <div class="w-24 h-24 rounded-2xl p-1 bg-gradient-to-br from-emerald-400 to-[#00f0ff] shadow-[0_0_20px_rgba(52,211,153,0.35)] mb-5">
+                            <!-- Піксельна SVG аватарка Кріпера -->
+                            <svg viewBox="0 0 16 16" class="w-full h-full rounded-xl" shape-rendering="crispEdges">
+                                <rect width="16" height="16" fill="#4BA834"/>
+                                <rect x="1" y="1" width="3" height="3" fill="#63C74A"/>
+                                <rect x="11" y="2" width="3" height="2" fill="#3B8728"/>
+                                <rect x="3" y="4" width="3" height="3" fill="#0B0F19"/>
+                                <rect x="10" y="4" width="3" height="3" fill="#0B0F19"/>
+                                <rect x="6" y="7" width="4" height="3" fill="#0B0F19"/>
+                                <rect x="4" y="9" width="8" height="4" fill="#0B0F19"/>
+                                <rect x="4" y="13" width="2" height="2" fill="#0B0F19"/>
+                                <rect x="10" y="13" width="2" height="2" fill="#0B0F19"/>
+                            </svg>
+                        </div>
+                        <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-400/15 text-emerald-300 border border-emerald-400/30 mb-2">
+                            Символ гри
+                        </span>
+                        <h3 class="font-display font-bold text-xl text-white mb-2">Кріпер (Creeper)</h3>
+                        <p class="text-slate-400 text-sm leading-relaxed mb-4">
+                            Тихий зелений монстр із фірмовим шипінням «Тссс...». Боїться котів, але обожнює несподівано з’являтися за спиною.
+                        </p>
+                        <div class="w-full mt-auto pt-3 border-t border-white/10 flex justify-between text-xs text-slate-300">
+                            <span>❤️ 20 HP</span>
+                            <span>💥 Вибух: 49 DMG</span>
+                        </div>
+                    </div>
+
+                    <!-- Персонаж 4: Ендермен -->
+                    <div class="glass-card glass-card-yellow rounded-2xl p-6 text-center flex flex-col items-center">
+                        <div class="w-24 h-24 rounded-2xl p-1 bg-gradient-to-br from-purple-500 to-[#ffe600] shadow-[0_0_20px_rgba(168,85,247,0.35)] mb-5">
+                            <!-- Піксельна SVG аватарка Ендермена -->
+                            <svg viewBox="0 0 16 16" class="w-full h-full rounded-xl" shape-rendering="crispEdges">
+                                <rect width="16" height="16" fill="#14141F"/>
+                                <rect x="2" y="7" width="4" height="2" fill="#F0ABFC"/>
+                                <rect x="3" y="7" width="2" height="2" fill="#D946EF"/>
+                                <rect x="10" y="7" width="4" height="2" fill="#F0ABFC"/>
+                                <rect x="11" y="7" width="2" height="2" fill="#D946EF"/>
+                            </svg>
+                        </div>
+                        <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-purple-500/20 text-purple-300 border border-purple-400/30 mb-2">
+                            Мандрівник Краю
+                        </span>
+                        <h3 class="font-display font-bold text-xl text-white mb-2">Ендермен</h3>
+                        <p class="text-slate-400 text-sm leading-relaxed mb-4">
+                            Висока таємнича істота з виміру Край, яка вміє миттєво телепортуватися та переносити блоки. Ніколи не дивись йому в очі!
+                        </p>
+                        <div class="w-full mt-auto pt-3 border-t border-white/10 flex justify-between text-xs text-slate-300">
+                            <span>❤️ 40 HP</span>
+                            <span>🌀 Телепортація</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. ІНТЕРАКТИВНИЙ БЛОК «ВИПАДКОВА ЦИТАТА З ГРИ» -->
+        <section id="quotes" style="background-color: var(--bg-section-alt);" class="py-16 sm:py-24 px-4 sm:px-6 border-t border-white/5 transition-colors duration-300">
+            <div class="max-w-4xl mx-auto">
+                <div class="glass-card rounded-3xl p-8 sm:p-12 text-center relative overflow-hidden border border-[#00f0ff]/30 shadow-[0_0_50px_rgba(0,240,255,0.12)]">
+                    <!-- Декоративні неонові кути -->
+                    <div class="absolute top-0 left-0 w-20 h-20 border-t-2 border-l-2 border-[#00f0ff] rounded-tl-3xl pointer-events-none"></div>
+                    <div class="absolute bottom-0 right-0 w-20 h-20 border-b-2 border-r-2 border-[#ffe600] rounded-br-3xl pointer-events-none"></div>
+
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#ffe600]/10 border border-[#ffe600]/40 text-xs font-display font-bold text-[#ffe600] uppercase tracking-wider mb-6">
+                        <span>💬 Сплеші меню та філософія Краю</span>
+                    </div>
+
+                    <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-white mb-6">
+                        Випадкова цитата з гри
+                    </h2>
+
+                    <!-- Контейнер для тексту цитати -->
+                    <div style="background-color: var(--bg-quote-box);" class="min-h-[130px] sm:min-h-[110px] flex flex-col items-center justify-center rounded-2xl p-6 border border-white/10 mb-8 transition-colors duration-300">
+                        <p id="quoteText" class="quote-transition font-display font-bold text-lg sm:text-2xl text-[#ffe600] text-glow-yellow leading-snug">
+                            «І всесвіт сказав: я люблю тебе, бо ти і є любов!»
+                        </p>
+                        <span id="quoteSource" class="quote-transition text-xs sm:text-sm text-[#00f0ff] mt-3 font-medium">
+                            — Поема Краю (Фінальні титри Minecraft)
+                        </span>
+                    </div>
+
+                    <!-- Кнопка генерації нової цитати -->
+                    <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                        <button id="newQuoteBtn" onclick="generateRandomQuote()" class="btn-neon-yellow w-full sm:w-auto px-8 py-4 rounded-xl font-display font-extrabold text-sm sm:text-base flex items-center justify-center gap-2.5 cursor-pointer">
+                            <span id="diceIcon" class="text-lg transition-transform duration-300">🎲</span>
+                            <span>Випадкова цитата з гри</span>
+                        </button>
+                        <span id="quoteCounter" class="text-xs text-slate-400 font-medium">
+                            Цитата #1 з 12
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- 5. ФУТЕР -->
+    <footer style="background-color: var(--bg-footer);" class="border-t border-white/10 py-10 px-4 sm:px-6 transition-colors duration-300">
+        <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
+            <div class="flex items-center gap-2">
+                <span class="w-3 h-3 rounded-sm bg-[#00f0ff] shadow-[0_0_8px_#00f0ff]"></span>
+                <span class="w-3 h-3 rounded-sm bg-[#ffe600] shadow-[0_0_8px_#ffe600]"></span>
+                <span class="font-display font-bold text-sm text-white ml-1">MINECRAFT.UA</span>
+            </div>
+            <p class="text-xs text-slate-400">
+                Неофіційна фан-сторінка гри Minecraft. Створено з натхненням у неонових кольорах 💙💛
+            </p>
+            <a href="#hero" class="text-xs font-display font-bold text-[#00f0ff] hover:text-[#ffe600] transition-colors">
+                Нагору ↑
+            </a>
+        </div>
+    </footer>
+
+    <script>
+        // Керування світлою та темною темою
+        function updateThemeUI(isLight) {
+            const sunIcon = document.getElementById('sunIcon');
+            const moonIcon = document.getElementById('moonIcon');
+            const toggleBtn = document.getElementById('themeToggleBtn');
+
+            if (!sunIcon || !moonIcon || !toggleBtn) return;
+
+            if (isLight) {
+                sunIcon.classList.add('hidden');
+                moonIcon.classList.remove('hidden');
+                toggleBtn.setAttribute('aria-label', 'Увімкнути темну тему');
+                toggleBtn.setAttribute('title', 'Увімкнути темну тему');
+            } else {
+                sunIcon.classList.remove('hidden');
+                moonIcon.classList.add('hidden');
+                toggleBtn.setAttribute('aria-label', 'Увімкнути світлу тему');
+                toggleBtn.setAttribute('title', 'Увімкнути світлу тему');
+            }
+        }
+
+        function toggleTheme() {
+            const htmlEl = document.documentElement;
+            const isLightNow = htmlEl.classList.toggle('light');
+            localStorage.setItem('minecraft-fan-theme', isLightNow ? 'light' : 'dark');
+            updateThemeUI(isLightNow);
+        }
+
+        // Синхронізація іконки кнопки при завантаженні DOM
+        document.addEventListener('DOMContentLoaded', () => {
+            const isLight = document.documentElement.classList.contains('light');
+            updateThemeUI(isLight);
+        });
+
+        // База відомих цитат, сплешів із головного меню та фактів з гри Minecraft
+        const minecraftQuotes = [
+            {
+                text: "«І всесвіт сказав: я люблю тебе, бо ти і є любов!»",
+                source: "Поема Краю (Фінальні титри Minecraft)"
+            },
+            {
+                text: "«Ніколи не копай прямо під собою!»",
+                source: "Золоте правило кожного шахтаря"
+            },
+            {
+                text: "«Тссссс... БУМ!»",
+                source: "Кріпер за секунду до твоєї поразки"
+            },
+            {
+                text: "«100% чистих полігонів та кубів!»",
+                source: "Сплеш із головного меню гри"
+            },
+            {
+                text: "«Не дивись Ендермену в очі, якщо не готовий до бою!»",
+                source: "Порадник виживання у Краї"
+            },
+            {
+                text: "«Ти не можеш заснути зараз, поруч бродять монстри.»",
+                source: "Повідомлення у чаті перед світанком"
+            },
+            {
+                text: "«Алмази найкраще ховаються на висоті Y = -58!»",
+                source: "Мудрість досвідчених копачів"
+            },
+            {
+                text: "«Хммм... (пропонує 1 смарагд за 32 палиці)»",
+                source: "Житель-лучник у селі"
+            },
+            {
+                text: "«Ніколи не бери ліжко для сну у Незер або Край!»",
+                source: "Гіркий досвід першовідкривачів"
+            },
+            {
+                text: "«Гравцю, прокидайся! Сонце вже сходить над кубічним горизонтом.»",
+                source: "Поема Краю"
+            },
+            {
+                text: "«Зроблено в Швеції, обожнюють у всьому світі!»",
+                source: "Класичний сплеш із меню Minecraft"
+            },
+            {
+                text: "«Коти — найкращий щит проти вибухових Кріперів!»",
+                source: "Секрет безпечної бази"
+            }
+        ];
+
+        let currentIndex = 0;
+        let isAnimating = false;
+
+        function generateRandomQuote() {
+            if (isAnimating) return;
+            isAnimating = true;
+
+            const quoteTextEl = document.getElementById('quoteText');
+            const quoteSourceEl = document.getElementById('quoteSource');
+            const quoteCounterEl = document.getElementById('quoteCounter');
+            const diceIcon = document.getElementById('diceIcon');
+
+            // Анімація обертання кубика на кнопці
+            diceIcon.style.transform = 'rotate(360deg) scale(1.2)';
+
+            // Плавне зникнення поточного тексту
+            quoteTextEl.classList.add('quote-hidden');
+            quoteSourceEl.classList.add('quote-hidden');
+
+            // Вибір нового індексу, який не повторює попередній
+            let nextIndex;
+            do {
+                nextIndex = Math.floor(Math.random() * minecraftQuotes.length);
+            } while (nextIndex === currentIndex && minecraftQuotes.length > 1);
+
+            currentIndex = nextIndex;
+
+            setTimeout(() => {
+                const selected = minecraftQuotes[currentIndex];
+                quoteTextEl.textContent = selected.text;
+                quoteSourceEl.textContent = `— ${selected.source}`;
+                quoteCounterEl.textContent = `Цитата #${currentIndex + 1} з ${minecraftQuotes.length}`;
+
+                // Плавна поява нового тексту
+                quoteTextEl.classList.remove('quote-hidden');
+                quoteSourceEl.classList.remove('quote-hidden');
+                diceIcon.style.transform = 'rotate(0deg) scale(1)';
+                isAnimating = false;
+            }, 260);
+        }
+    </script>
+</body>
+</html>
